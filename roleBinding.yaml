@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: log-reader-binding
+  namespace: observability
+subjects:
+- kind: ServiceAccount
+  name: log-reader-sa
+  namespace: observability
+roleRef:
+  kind: Role
+  name: log-reader-role
+  apiGroup: rbac.authorization.k8s.io

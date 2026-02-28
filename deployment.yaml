@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: testing
+  namespace: observability
+spec:
+  template: 
+    metadata:
+      labels: 
+        app: test
+    spec:
+      serviceAccountName: log-reader-sa
+      containers:
+        - name: tester
+          image: bitnami/kubectl:latest
+          resources:
+            requests:
+              cpu: 100m
+              memory: 100Mi
+            limits:
+              cpu: 500m
+              memory: 500Mi
+          command:
+            - sleep
+            - "3600"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test
+      
