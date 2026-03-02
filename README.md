@@ -25,7 +25,7 @@ The goal is to understand not just how to write RBAC policy, but **why each desi
 
 ---
 
-## Architecture
+## Architecture.
 
 ```
 observability (namespace)
